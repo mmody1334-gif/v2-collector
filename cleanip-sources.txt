@@ -2,3 +2,7 @@
 https://raw.githubusercontent.com/ymyuuu/IPDB/main/bestcf.txt
 https://www.wetest.vip/page/cloudflare/address_v4.html
 https://addressesapi.090227.xyz/CloudFlareYes
+https://ipdb.api.030101.xyz/?type=bestcf
+https://raw.githubusercontent.com/vfarid/cf-clean-ips/main/list.json
+# آي بيهات WARP (ip:port) — بتزوّد اختيارات 🧼 WARP نظيف / ZC
+https://raw.githubusercontent.com/ircfspace/endpoint/main/ip.json

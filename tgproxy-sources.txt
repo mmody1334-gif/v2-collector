@@ -1,0 +1,14 @@
+# مصادر بروكسيات تليجرام (MTProto) — لينك في كل سطر، والسطر اللي يبدأ بـ # بيتجاهل
+# أي صفحة فيها لينكات tg://proxy أو t.me/proxy بتشتغل (ملفات GitHub، قنوات t.me/s/، JSON)
+
+# --- GitHub ---
+https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt
+https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt
+https://raw.githubusercontent.com/Grim1313/mtproto-for-telegram/master/all_proxies.txt
+
+# --- API ---
+https://mtpro.xyz/api/?type=mtproto
+
+# --- قنوات تليجرام (صفحة المعاينة العامة) ---
+https://t.me/s/ProxyMTProto
+https://t.me/s/Myporoxy

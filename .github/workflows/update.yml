@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # تشغيل يدوي من تبويب Actions
   push:
     branches: [main]
-    paths: ["scripts/**", "sources.txt", "cleanip-sources.txt", "cleanip-manual.txt", ".github/workflows/**"]
+    paths: ["scripts/**", "sources.txt", "cleanip-sources.txt", "cleanip-manual.txt", "tgproxy-sources.txt", ".github/workflows/**"]
 
 permissions:
   contents: write
@@ -47,6 +47,11 @@ jobs:
       - name: Collect clean IPs
         continue-on-error: true
         run: python scripts/cleanip.py --manual cleanip-manual.txt --sources cleanip-sources.txt --out out
+
+      # بروكسيات تليجرام (MTProto): 5 جولات اختبار على فترات، وأحسن 40 في الثبات والبينج — لو وقع ميوقفش النشر
+      - name: Collect Telegram proxies
+        continue-on-error: true
+        run: python scripts/tgproxy.py --sources tgproxy-sources.txt --mmdb Country.mmdb --out out
 
       - name: Publish to "subs" branch
         run: |

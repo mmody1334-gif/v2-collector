@@ -31,8 +31,9 @@ MAX_CANDIDATES = 3000    # أقصى عدد مرشحين يتختبروا
 CONCURRENCY = 400
 LIMIT = 100              # أقصى عدد آي بيهات في الناتج
 TRACE_HOST = "www.cloudflare.com"
-WARP_LIMIT = 10            # عدد كونفيجات WARP الجاهزة
-WARP_PORT = 2408
+WARP_LIMIT = 12            # عدد آي بيهات WARP (كل آي بي بيطلع بكذا بورت)
+# بورتات WARP الرسمية — لو مزود النت قافل بورت، التاني بيشتغل. كل بورت بحساب WARP مستقل
+WARP_PORTS = (2408, 4500, 1701, 500)
 WARP_REG_URL = "https://api.cloudflareclient.com/v0a2158/reg"
 CLEAN_COUNTRY = "ZC"      # كود وهمي (مش ISO) لصف "آي بي نظيف" — التطبيق بيعرضه جنب الدول من غير تحديث
 
@@ -236,11 +237,11 @@ def warp_register(pubkey):
     return v4, v6, peer, reserved
 
 
-def warp_link(priv, ip, v4, v6, peer, reserved, name):
+def warp_link(priv, ip, port, v4, v6, peer, reserved, name):
     q = urllib.parse.quote
     params = (f"address={q(v4)}%2C{q(v6)}&publickey={q(peer, safe='')}"
               f"&mtu=1280&reserved={reserved[0]}%2C{reserved[1]}%2C{reserved[2]}&dns=1.1.1.1")
-    return f"wireguard://{priv}@{ip}:{WARP_PORT}?{params}#{q(name)}"
+    return f"wireguard://{priv}@{ip}:{port}?{params}#{q(name)}"
 
 
 def write_sub(path, links):
@@ -256,10 +257,21 @@ def build_warp(rows, out):
     if not endpoints:
         log("  ⚠️ مفيش آي بيهات WARP شغالة — اتخطّى توليد الكونفيجات")
         return 0
-    priv, pub = wg_keypair()
-    v4, v6, peer, reserved = warp_register(pub)
-    links = [warp_link(priv, ip, v4, v6, peer, reserved, f"🧼 WARP نظيف {i + 1} | {ip}")
-             for i, ip in enumerate(endpoints)]
+    links = []
+    for port in WARP_PORTS:
+        # حساب WARP منفصل لكل بورت: لو حساب اتقفل أو اتبطّأ، الباقي شغال
+        try:
+            priv, pub = wg_keypair()
+            v4, v6, peer, reserved = warp_register(pub)
+        except Exception as e:
+            log(f"  ⚠️ تسجيل WARP لبورت {port} فشل: {e}")
+            continue
+        for ip in endpoints:
+            links.append(warp_link(priv, ip, port, v4, v6, peer, reserved,
+                                   f"🧼 WARP نظيف {len(links) + 1} | {ip}:{port}"))
+        time.sleep(2)
+    if not links:
+        raise RuntimeError("كل تسجيلات WARP فشلت")
     write_sub(os.path.join(out, "warp.txt"), links)
     write_sub(os.path.join(out, "country", f"{CLEAN_COUNTRY}.txt"), links)
     write_sub(os.path.join(out, "protocol", "wireguard.txt"), links)
