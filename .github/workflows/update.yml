@@ -53,6 +53,11 @@ jobs:
         continue-on-error: true
         run: python scripts/tgproxy.py --sources tgproxy-sources.txt --mmdb Country.mmdb --out out
 
+      # مكسيك: لو مفيش سيرفر V2Ray حقيقي بخروج مكسيكي، بيجمع بروكسيات مكسيكية مجرّبة (SOCKS5/HTTP) — لو وقع ميوقفش النشر
+      - name: Mexico proxies fallback
+        continue-on-error: true
+        run: python scripts/mxproxy.py --mmdb Country.mmdb --out out
+
       - name: Publish to "subs" branch
         run: |
           cd out
