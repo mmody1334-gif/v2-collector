@@ -1,0 +1,132 @@
+[
+ {
+  "remarks": "🇲🇽 MX 1 | 2440ms | http-proxy",
+  "log": {
+   "loglevel": "warning"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "auth": "noauth",
+     "udp": true,
+     "userLevel": 8
+    },
+    "sniffing": {
+     "enabled": true,
+     "destOverride": [
+      "http",
+      "tls"
+     ],
+     "routeOnly": false
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "http",
+    "settings": {
+     "servers": [
+      {
+       "address": "190.9.48.193",
+       "port": 999
+      }
+     ]
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom",
+    "settings": {}
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole",
+    "settings": {
+     "response": {
+      "type": "http"
+     }
+    }
+   }
+  ],
+  "routing": {
+   "domainStrategy": "AsIs",
+   "rules": [
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "outboundTag": "proxy"
+    }
+   ]
+  }
+ },
+ {
+  "remarks": "🇲🇽 MX 2 | 6827ms | socks-proxy",
+  "log": {
+   "loglevel": "warning"
+  },
+  "inbounds": [
+   {
+    "tag": "socks",
+    "port": 10808,
+    "listen": "127.0.0.1",
+    "protocol": "socks",
+    "settings": {
+     "auth": "noauth",
+     "udp": true,
+     "userLevel": 8
+    },
+    "sniffing": {
+     "enabled": true,
+     "destOverride": [
+      "http",
+      "tls"
+     ],
+     "routeOnly": false
+    }
+   }
+  ],
+  "outbounds": [
+   {
+    "tag": "proxy",
+    "protocol": "socks",
+    "settings": {
+     "servers": [
+      {
+       "address": "103.88.234.239",
+       "port": 40011
+      }
+     ]
+    }
+   },
+   {
+    "tag": "direct",
+    "protocol": "freedom",
+    "settings": {}
+   },
+   {
+    "tag": "block",
+    "protocol": "blackhole",
+    "settings": {
+     "response": {
+      "type": "http"
+     }
+    }
+   }
+  ],
+  "routing": {
+   "domainStrategy": "AsIs",
+   "rules": [
+    {
+     "type": "field",
+     "network": "tcp,udp",
+     "outboundTag": "proxy"
+    }
+   ]
+  }
+ }
+]

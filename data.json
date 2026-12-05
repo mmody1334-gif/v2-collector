@@ -1,0 +1,849 @@
+{
+ "updated": "2026-12-05T18:31:42+00:00",
+ "duration_sec": 1382,
+ "stats": {
+  "raw": 60741,
+  "unique": 41684,
+  "tested": 22501,
+  "tcp_alive": 32779,
+  "alive": 4831,
+  "clean": 114,
+  "countries": 48,
+  "telegram_alive": 9
+ },
+ "files": {
+  "all": 3000,
+  "fast": 300,
+  "clean": 114,
+  "gulf4": 20,
+  "telegram": 9,
+  "warp": 48
+ },
+ "countries": [
+  {
+   "code": "US",
+   "flag": "🇺🇸",
+   "count": 200,
+   "total": 1674,
+   "best": 9,
+   "avg": 931,
+   "clean": 7,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "trojan",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "ZC",
+   "flag": "🧼",
+   "count": 48,
+   "total": 48,
+   "best": 55,
+   "avg": 55,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "wireguard"
+   ]
+  },
+  {
+   "code": "CA",
+   "flag": "🇨🇦",
+   "count": 138,
+   "total": 138,
+   "best": 118,
+   "avg": 992,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "IL",
+   "flag": "🇮🇱",
+   "count": 23,
+   "total": 23,
+   "best": 201,
+   "avg": 269,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "JP",
+   "flag": "🇯🇵",
+   "count": 200,
+   "total": 295,
+   "best": 218,
+   "avg": 1180,
+   "clean": 4,
+   "tg": 2,
+   "protocols": [
+    "ss",
+    "trojan",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "ZZ",
+   "flag": "📡",
+   "count": 9,
+   "total": 9,
+   "best": 251,
+   "avg": 1165,
+   "clean": 1,
+   "tg": 9,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "GB",
+   "flag": "🇬🇧",
+   "count": 131,
+   "total": 131,
+   "best": 277,
+   "avg": 1532,
+   "clean": 10,
+   "tg": 2,
+   "protocols": [
+    "ss",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "DE",
+   "flag": "🇩🇪",
+   "count": 200,
+   "total": 529,
+   "best": 293,
+   "avg": 1348,
+   "clean": 10,
+   "tg": 2,
+   "protocols": [
+    "ss",
+    "trojan",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "NL",
+   "flag": "🇳🇱",
+   "count": 200,
+   "total": 596,
+   "best": 297,
+   "avg": 960,
+   "clean": 7,
+   "tg": 1,
+   "protocols": [
+    "ss",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "FR",
+   "flag": "🇫🇷",
+   "count": 200,
+   "total": 208,
+   "best": 304,
+   "avg": 1149,
+   "clean": 0,
+   "tg": 1,
+   "protocols": [
+    "ss",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "AE",
+   "flag": "🇦🇪",
+   "count": 20,
+   "total": 20,
+   "best": 319,
+   "avg": 991,
+   "clean": 2,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "IT",
+   "flag": "🇮🇹",
+   "count": 35,
+   "total": 35,
+   "best": 319,
+   "avg": 1120,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "CH",
+   "flag": "🇨🇭",
+   "count": 79,
+   "total": 79,
+   "best": 326,
+   "avg": 1246,
+   "clean": 5,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "ES",
+   "flag": "🇪🇸",
+   "count": 25,
+   "total": 25,
+   "best": 337,
+   "avg": 835,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "SG",
+   "flag": "🇸🇬",
+   "count": 200,
+   "total": 209,
+   "best": 340,
+   "avg": 720,
+   "clean": 0,
+   "tg": 1,
+   "protocols": [
+    "ss",
+    "trojan",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "AT",
+   "flag": "🇦🇹",
+   "count": 27,
+   "total": 27,
+   "best": 352,
+   "avg": 2289,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vmess"
+   ]
+  },
+  {
+   "code": "MY",
+   "flag": "🇲🇾",
+   "count": 15,
+   "total": 15,
+   "best": 363,
+   "avg": 1045,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "trojan",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "KR",
+   "flag": "🇰🇷",
+   "count": 34,
+   "total": 34,
+   "best": 366,
+   "avg": 588,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "CN",
+   "flag": "🇨🇳",
+   "count": 8,
+   "total": 8,
+   "best": 405,
+   "avg": 657,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vmess"
+   ]
+  },
+  {
+   "code": "TR",
+   "flag": "🇹🇷",
+   "count": 8,
+   "total": 8,
+   "best": 412,
+   "avg": 2314,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "TW",
+   "flag": "🇹🇼",
+   "count": 8,
+   "total": 8,
+   "best": 416,
+   "avg": 485,
+   "clean": 2,
+   "tg": 0,
+   "protocols": [
+    "trojan",
+    "vless"
+   ]
+  },
+  {
+   "code": "PH",
+   "flag": "🇵🇭",
+   "count": 1,
+   "total": 1,
+   "best": 429,
+   "avg": 429,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss"
+   ]
+  },
+  {
+   "code": "RU",
+   "flag": "🇷🇺",
+   "count": 121,
+   "total": 121,
+   "best": 446,
+   "avg": 2521,
+   "clean": 16,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "SC",
+   "flag": "🇸🇨",
+   "count": 26,
+   "total": 26,
+   "best": 446,
+   "avg": 1160,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "trojan",
+    "vless"
+   ]
+  },
+  {
+   "code": "HK",
+   "flag": "🇭🇰",
+   "count": 81,
+   "total": 81,
+   "best": 454,
+   "avg": 1370,
+   "clean": 10,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "trojan",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "CO",
+   "flag": "🇨🇴",
+   "count": 1,
+   "total": 1,
+   "best": 463,
+   "avg": 463,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss"
+   ]
+  },
+  {
+   "code": "PL",
+   "flag": "🇵🇱",
+   "count": 73,
+   "total": 73,
+   "best": 488,
+   "avg": 1419,
+   "clean": 1,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "SE",
+   "flag": "🇸🇪",
+   "count": 93,
+   "total": 93,
+   "best": 507,
+   "avg": 1263,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "BR",
+   "flag": "🇧🇷",
+   "count": 29,
+   "total": 29,
+   "best": 528,
+   "avg": 599,
+   "clean": 13,
+   "tg": 0,
+   "protocols": [
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "NO",
+   "flag": "🇳🇴",
+   "count": 1,
+   "total": 1,
+   "best": 530,
+   "avg": 530,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "AU",
+   "flag": "🇦🇺",
+   "count": 2,
+   "total": 2,
+   "best": 532,
+   "avg": 539,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "FI",
+   "flag": "🇫🇮",
+   "count": 45,
+   "total": 45,
+   "best": 532,
+   "avg": 1064,
+   "clean": 6,
+   "tg": 0,
+   "protocols": [
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "CL",
+   "flag": "🇨🇱",
+   "count": 6,
+   "total": 6,
+   "best": 543,
+   "avg": 548,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "ZA",
+   "flag": "🇿🇦",
+   "count": 2,
+   "total": 2,
+   "best": 544,
+   "avg": 545,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss"
+   ]
+  },
+  {
+   "code": "LK",
+   "flag": "🇱🇰",
+   "count": 71,
+   "total": 71,
+   "best": 556,
+   "avg": 902,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "RO",
+   "flag": "🇷🇴",
+   "count": 12,
+   "total": 12,
+   "best": 566,
+   "avg": 916,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "CY",
+   "flag": "🇨🇾",
+   "count": 7,
+   "total": 7,
+   "best": 572,
+   "avg": 956,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "BG",
+   "flag": "🇧🇬",
+   "count": 11,
+   "total": 11,
+   "best": 593,
+   "avg": 842,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "BY",
+   "flag": "🇧🇾",
+   "count": 43,
+   "total": 43,
+   "best": 623,
+   "avg": 3003,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "IN",
+   "flag": "🇮🇳",
+   "count": 43,
+   "total": 43,
+   "best": 658,
+   "avg": 1249,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "ss",
+    "vless"
+   ]
+  },
+  {
+   "code": "TH",
+   "flag": "🇹🇭",
+   "count": 8,
+   "total": 8,
+   "best": 849,
+   "avg": 1151,
+   "clean": 4,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "GR",
+   "flag": "🇬🇷",
+   "count": 3,
+   "total": 3,
+   "best": 913,
+   "avg": 1411,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "KZ",
+   "flag": "🇰🇿",
+   "count": 62,
+   "total": 62,
+   "best": 980,
+   "avg": 2998,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless",
+    "vmess"
+   ]
+  },
+  {
+   "code": "CZ",
+   "flag": "🇨🇿",
+   "count": 4,
+   "total": 4,
+   "best": 1128,
+   "avg": 1706,
+   "clean": 1,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "SA",
+   "flag": "🇸🇦",
+   "count": 1,
+   "total": 1,
+   "best": 1186,
+   "avg": 1186,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "LT",
+   "flag": "🇱🇹",
+   "count": 16,
+   "total": 16,
+   "best": 1688,
+   "avg": 2702,
+   "clean": 16,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "LV",
+   "flag": "🇱🇻",
+   "count": 7,
+   "total": 7,
+   "best": 2294,
+   "avg": 2516,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "vless"
+   ]
+  },
+  {
+   "code": "MX",
+   "flag": "🇲🇽",
+   "count": 2,
+   "total": 2,
+   "best": 2440,
+   "avg": 4633,
+   "clean": 0,
+   "tg": 0,
+   "protocols": [
+    "http",
+    "socks"
+   ]
+  }
+ ],
+ "protocols": [
+  {
+   "name": "vless",
+   "count": 1000,
+   "total": 3199,
+   "best": 19
+  },
+  {
+   "name": "vmess",
+   "count": 1000,
+   "total": 1216,
+   "best": 9
+  },
+  {
+   "name": "ss",
+   "count": 361,
+   "total": 361,
+   "best": 19
+  },
+  {
+   "name": "trojan",
+   "count": 55,
+   "total": 55,
+   "best": 35
+  },
+  {
+   "name": "wireguard",
+   "count": 48,
+   "total": 48,
+   "best": 55
+  }
+ ],
+ "sources": {
+  "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt": 351,
+  "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub": 8,
+  "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/config.txt": 2000,
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt": 199,
+  "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt": 80,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt": 569,
+  "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt": 312,
+  "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt": 4359,
+  "https://raw.githubusercontent.com/Delta-Kronecker/V2ray-Config/refs/heads/main/config/all_configs.txt": 0,
+  "https://raw.githubusercontent.com/vorz1k/v2box/main/supreme_vpns_2.txt": 6,
+  "https://raw.githubusercontent.com/vorz1k/v2box/main/supreme_vpns_1.txt": 12,
+  "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/airport_sub_merge.txt": 61,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/Sub1.txt": 500,
+  "https://raw.githubusercontent.com/geek-spot/Free-Config/main/all": 158,
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt": 8789,
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/trojan.txt": 317,
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/ss.txt": 2117,
+  "https://raw.githubusercontent.com/DukeMehdi/FreeList-V2ray-Configs/refs/heads/main/Configs/All-DukeMehdi-Configs.txt": 5715,
+  "https://raw.githubusercontent.com/miladtahanian/V2RayScrapeByCountry/main/Countries/Egypt.txt": 3,
+  "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Egypt.txt": 3,
+  "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub": 17,
+  "https://raw.githubusercontent.com/mfuu/FreeProxies/main/sub": 126,
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt": 3973,
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt": 9986,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/AE.txt": 4,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/Sub2.txt": 69,
+  "https://raw.githubusercontent.com/PENZA84/V2RayScrapeByCountry/main/Countries/Egypt.txt": 3,
+  "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/vless": 19915,
+  "https://t.me/s/V2rayNG3": 176,
+  "https://t.me/s/v2ray_free_conf": 19,
+  "https://t.me/s/V2cnf": 149,
+  "https://t.me/s/ConfigsHUB": 15,
+  "https://t.me/s/v2rayvless": 55,
+  "https://t.me/s/prrofile_purple": 149,
+  "https://t.me/s/SOSkeyNET": 176,
+  "https://t.me/s/vpnfail_v2ray": 19,
+  "https://t.me/s/v2ray_Extractor": 205,
+  "https://t.me/s/v2ray_configs_pools": 126
+ },
+ "sources_alive": {
+  "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt": 92,
+  "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub": 1,
+  "https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/config.txt": 85,
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt": 7,
+  "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt": 5,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/AllConfigsSub.txt": 402,
+  "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt": 34,
+  "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt": 10,
+  "https://raw.githubusercontent.com/Delta-Kronecker/V2ray-Config/refs/heads/main/config/all_configs.txt": 0,
+  "https://raw.githubusercontent.com/vorz1k/v2box/main/supreme_vpns_2.txt": 0,
+  "https://raw.githubusercontent.com/vorz1k/v2box/main/supreme_vpns_1.txt": 0,
+  "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/airport_sub_merge.txt": 0,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/Sub1.txt": 0,
+  "https://raw.githubusercontent.com/geek-spot/Free-Config/main/all": 0,
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt": 643,
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/trojan.txt": 0,
+  "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/ss.txt": 0,
+  "https://raw.githubusercontent.com/DukeMehdi/FreeList-V2ray-Configs/refs/heads/main/Configs/All-DukeMehdi-Configs.txt": 2872,
+  "https://raw.githubusercontent.com/miladtahanian/V2RayScrapeByCountry/main/Countries/Egypt.txt": 0,
+  "https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Countries/Egypt.txt": 0,
+  "https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub": 2,
+  "https://raw.githubusercontent.com/mfuu/FreeProxies/main/sub": 11,
+  "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt": 133,
+  "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/all/configs.txt": 420,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Country/AE.txt": 0,
+  "https://raw.githubusercontent.com/Danialsamadi/v2go/main/Sub2.txt": 0,
+  "https://raw.githubusercontent.com/PENZA84/V2RayScrapeByCountry/main/Countries/Egypt.txt": 0,
+  "https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/vless": 105,
+  "https://t.me/s/V2rayNG3": 0,
+  "https://t.me/s/v2ray_free_conf": 0,
+  "https://t.me/s/V2cnf": 1,
+  "https://t.me/s/ConfigsHUB": 0,
+  "https://t.me/s/v2rayvless": 0,
+  "https://t.me/s/prrofile_purple": 0,
+  "https://t.me/s/SOSkeyNET": 7,
+  "https://t.me/s/vpnfail_v2ray": 0,
+  "https://t.me/s/v2ray_Extractor": 0,
+  "https://t.me/s/v2ray_configs_pools": 1
+ },
+ "test_mode": "real",
+ "real_test": {
+  "convert_errors": 231,
+  "config_errors": 302,
+  "samples": [
+   "o load config files: [/tmp/tmp5uh3369o.json] > infra/conf: failed to build outbound config with tag out363 > infra/conf: failed to build outbound handler for protocol vless > common/uuid: invalid UUID: tel%25252525252525252525252525252525252525253A%252525252525252525252525252525252525252540mahanvpn\n",
+   "o load config files: [/tmp/tmpt_helk7d.json] > infra/conf: failed to build outbound config with tag out163 > infra/conf: failed to build outbound handler for protocol vless > common/uuid: invalid UUID: tel%25252525252525252525252525252525252525253A%252525252525252525252525252525252525252540mahanvpn\n",
+   "to load config files: [/tmp/tmpoej6jxj6.json] > infra/conf: failed to build outbound config with tag out63 > infra/conf: failed to build outbound handler for protocol vless > common/uuid: invalid UUID: tel%25252525252525252525252525252525252525253A%252525252525252525252525252525252525252540mahanvpn\n",
+   "to load config files: [/tmp/tmpratl86la.json] > infra/conf: failed to build outbound config with tag out13 > infra/conf: failed to build outbound handler for protocol vless > common/uuid: invalid UUID: tel%25252525252525252525252525252525252525253A%252525252525252525252525252525252525252540mahanvpn\n",
+   "to load config files: [/tmp/tmpl23cf7f4.json] > infra/conf: failed to build outbound config with tag out13 > infra/conf: failed to build outbound handler for protocol vless > common/uuid: invalid UUID: tel%25252525252525252525252525252525252525253A%252525252525252525252525252525252525252540mahanvpn\n",
+   "5252525252525252525252525252525252540mahanvpn\n2026/12/05 18:12:56.318695 [Warning] common/errors: This feature HTTPUpgrade transport (with ALPN http/1.1, etc.) is deprecated and being migrated to XHTTP H2 & H3. Please update your config(s) according to release note and documentation before removal.\n"
+  ],
+  "tested": 32548,
+  "ok": 5163,
+  "fail_reasons": {
+   "conv:bad reality pbk": 122,
+   "conv:unsupported net tcp,udp": 1,
+   "conv:bad ss": 64,
+   "conv:'bool' object has no attribute 'lower'": 1,
+   "conv:unsupported net none": 1,
+   "conv:unsupported net w...": 1,
+   "conv:unsupported proto hysteria2": 38,
+   "conv:unsupported net tcp#⛑️96@oneclickvpnkeys": 1,
+   "conv:unsupported net tcp#2🐊@oneclickvpnkeys": 1,
+   "conv:unsupported net …": 1,
+   "status_0": 7880,
+   "ConnectionResetError": 16757,
+   "timeout": 2348,
+   "status_400": 66,
+   "ConnectionRefusedError": 32
+  },
+  "priority_candidates": {
+   "AE": 172,
+   "SA": 19,
+   "JO": 2,
+   "IQ": 5,
+   "EG": 1,
+   "KW": 1
+  }
+ },
+ "mx_fallback": {
+  "updated": "2026-12-05T18:36:15+00:00",
+  "count": 2
+ }
+}
