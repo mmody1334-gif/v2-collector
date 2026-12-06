@@ -323,8 +323,8 @@ def main():
     configs = [c for c in configs if c.ip and not bad_ip(c.ip)]
 
     UDP = ("hysteria2", "tuic")
-    udp_cfgs = [c for c in configs if c.proto in UDP]
-    configs = [c for c in configs if c.proto not in UDP]
+    udp_cfgs = [c for c in configs if c.proto == "hysteria2"]
+    configs = [c for c in configs if c.proto not in UDP]  # tuic بيتشال خالص (التطبيق مش بيدعمه)
     log(f"   بروتوكولات UDP (Hysteria2/TUIC): {len(udp_cfgs)} — بتتجرب عن طريق sing-box")
 
     log("④ قياس البينج (TCP)…")
@@ -383,7 +383,8 @@ def main():
         for c in ucand:
             c.ms = None
         udp_diag = singtest.real_test(args.singbox, ucand, log)
-        ualive = [c for c in ucand if c.ms is not None and c.ms <= REAL_MAX_DELAY]
+        # TUIC مش مدعوم في تطبيق سيرفراتي (v2rayNG المعدّل ما فيهوش TuicFmt) فبنطلعه بره النتايج
+        ualive = [c for c in ucand if c.proto == "hysteria2" and c.ms is not None and c.ms <= REAL_MAX_DELAY]
         for c in ualive:
             ip = c.exit_ip or c.ip
             c.cc = geo.country(ip) if ip else None
