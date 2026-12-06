@@ -24,21 +24,22 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mmdb  # noqa: E402
 import realtest  # noqa: E402
+import singtest  # noqa: E402
 
 PROTOCOLS = ("vmess", "vless", "trojan", "ss", "hysteria2", "hy2", "tuic")
 LINK_RE = re.compile(r"(?:vmess|vless|trojan|ss|hysteria2|hy2|tuic)://[^\s\"'<>`]+", re.I)
 
 # ---- limits (عدّلها براحتك) ----
-MAX_UNIQUE = 60000        # أقصى عدد كونفيجات فريدة يتم اختبارها
+MAX_UNIQUE = 150000       # أقصى عدد كونفيجات فريدة يتم اختبارها
 TCP_TIMEOUT = 3.0         # ثواني
 MAX_PING = 1500           # أي سيرفر أبطأ من كده يتشال (ms)
-ALL_LIMIT = 3000          # أقصى عدد في ملف "الكل"
+ALL_LIMIT = 6000          # أقصى عدد في ملف "الكل"
 FAST_LIMIT = 300          # عدد السيرفرات في ملف "الأسرع"
-COUNTRY_LIMIT = 200       # أقصى عدد لكل دولة
-PROTOCOL_LIMIT = 1000     # أقصى عدد لكل بروتوكول
+COUNTRY_LIMIT = 400       # أقصى عدد لكل دولة
+PROTOCOL_LIMIT = 2000     # أقصى عدد لكل بروتوكول
 CONCURRENCY = 600
 PRIORITY_COUNTRIES = {"EG", "SA", "AE", "OM", "QA", "KW", "BH", "JO", "IQ", "LB", "MA", "TN", "DZ"}
-REAL_MAX = 45000           # أقصى عدد يتعمله اختبار حقيقي عبر Xray
+REAL_MAX = 70000           # أقصى عدد يتعمله اختبار حقيقي عبر Xray
 REAL_MAX_DELAY = 5000     # أقصى real delay مقبول (ms)
 
 
@@ -288,6 +289,7 @@ def main():
     ap.add_argument("--mmdb", default="Country.mmdb")
     ap.add_argument("--out", default="out")
     ap.add_argument("--xray", help="مسار Xray-core للاختبار الحقيقي (من غيره بيستخدم TCP بس)")
+    ap.add_argument("--singbox", help="مسار sing-box لاختبار Hysteria2 و TUIC (UDP)")
     ap.add_argument("--links-file", help="(للتجربة) ملف فيه لينكات بدل التحميل")
     args = ap.parse_args()
     t_start = time.time()
@@ -319,6 +321,11 @@ def main():
     for c in configs:
         c.ip = c.host if is_ip(c.host) else resolved.get(c.host)
     configs = [c for c in configs if c.ip and not bad_ip(c.ip)]
+
+    UDP = ("hysteria2", "tuic")
+    udp_cfgs = [c for c in configs if c.proto in UDP]
+    configs = [c for c in configs if c.proto not in UDP]
+    log(f"   بروتوكولات UDP (Hysteria2/TUIC): {len(udp_cfgs)} — بتتجرب عن طريق sing-box")
 
     log("④ قياس البينج (TCP)…")
     targets = {(c.ip, c.port) for c in configs}
@@ -367,6 +374,22 @@ def main():
                 continue
             c.cc = geo.country(c.ip) or "XX"
             alive.append(c)
+    udp_diag = None
+    if args.xray and args.singbox and udp_cfgs:
+        log("⑤ب اختبار حقيقي لـ Hysteria2/TUIC عبر sing-box…")
+        import random
+        random.shuffle(udp_cfgs)
+        ucand = udp_cfgs[:6000]
+        for c in ucand:
+            c.ms = None
+        udp_diag = singtest.real_test(args.singbox, ucand, log)
+        ualive = [c for c in ucand if c.ms is not None and c.ms <= REAL_MAX_DELAY]
+        for c in ualive:
+            ip = c.exit_ip or c.ip
+            c.cc = geo.country(ip) if ip else None
+            c.cc = c.cc or "XX"
+        alive.extend(ualive)
+        log(f"   Hysteria2/TUIC شغال: {len(ualive)}")
     alive.sort(key=lambda c: c.ms)
 
     log("⑥ فحص سمعة الـ IP (VPN/داتا سنتر)…")
@@ -462,6 +485,7 @@ def main():
         "sources_alive": {u: sum(1 for c in alive if c.src == u) for u in src_stats},
         "test_mode": "real" if args.xray else "tcp",
         "real_test": diag,
+        "udp_test": udp_diag,
     }
     with open(os.path.join(out, "data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

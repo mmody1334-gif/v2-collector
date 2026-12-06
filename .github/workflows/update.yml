@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
 
@@ -40,8 +40,14 @@ jobs:
           fi
           mkdir -p xray && unzip -q -o xray.zip -d xray && chmod +x xray/xray && ./xray/xray version | head -1
 
+      # sing-box: لاختبار Hysteria2 و TUIC (بروتوكولات UDP) اللي Xray مش بيدعمها
+      - name: Download sing-box
+        run: |
+          curl -fsSL --retry 3 -o sb.tgz "https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-linux-amd64.tar.gz"
+          mkdir -p sb && tar xzf sb.tgz -C sb --strip-components=1 && chmod +x sb/sing-box && ./sb/sing-box version | head -1
+
       - name: Collect, test & split
-        run: python scripts/collect.py --sources sources.txt --mmdb Country.mmdb --xray ./xray/xray --out out
+        run: python scripts/collect.py --sources sources.txt --mmdb Country.mmdb --xray ./xray/xray --singbox ./sb/sing-box --out out
 
       # بيجمع آي بيهات كلاودفلير النظيفة (المش متكشفة كـ VPN/بروكسي) — لو وقع ميوقفش نشر السيرفرات
       - name: Collect clean IPs
